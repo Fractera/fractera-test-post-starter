@@ -1,0 +1,29 @@
+{
+  "id": "test-post",
+  "name": "Тестовый пост",
+  "shortDescription": "A test starter of the Fractera marketplace: for a title it returns a post of exactly the asked number of words (100–500, 100 by default), built by a fixed rule with no model — no tokens, no key, no network.",
+  "longDescription": "",
+  "accepts": "POST /api/post { title, words? } with the node key — a post title (1–200 characters) and the word count (an integer 100–500, default 100).",
+  "returns": "{ title, words, text } — a post of exactly that many words built from the title by a fixed rule, no model.",
+  "designSkill": "impeccable",
+  "isFracteraArchitecture": true,
+  "framework": "next",
+  "elementType": "native",
+  "visibility": "node",
+  "calls": [
+    "auth",
+    "data",
+    "config",
+    "design"
+  ],
+  "messengers": {
+    "h2a": true,
+    "h2h": false,
+    "a2a": false
+  },
+  "power": {
+    "default": "on",
+    "switch": "manual",
+    "wakeOnCall": false
+  }
+}

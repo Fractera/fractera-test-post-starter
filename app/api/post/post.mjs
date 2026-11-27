@@ -22,7 +22,7 @@ export function makePost(title, words) {
   return sentences.join(' ')
 }
 
-export async function handle(input) {
+export async function handle(input, caller) { // caller: who called (route.ts) — this test door answers everyone with the node key the same
   const title = typeof input?.title === 'string' ? input.title.trim() : ''
   if (!title || title.length > 200) return { status: 422, body: { error: 'title-required', reason: 'title: a non-empty string of at most 200 characters' } }
   const words = input?.words === undefined ? MIN_WORDS : input.words
